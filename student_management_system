@@ -1,0 +1,64 @@
+CREATE DATABASE student_management_system_db;
+USE student_management_system_db;
+
+CREATE table students(
+    student_id int PRIMARY KEY,
+    student_name varchar(50),
+    course VARCHAR(50)
+);
+
+CREATE table marks(
+    student_id int,
+    marks int,
+    FOREIGN KEY (student_id)REFERENCES students(student_id)
+);
+
+CREATE table fees(
+    student_id int,
+    fee_amount int,
+    status VARCHAR(20),
+    Foreign Key (student_id) REFERENCES students (student_id)
+);
+
+INSERT into students VALUES
+(1,"rahul","BCA"),
+(2,"krishna","btech"),
+(3,"chandan","bpharma"),
+(4,"ansh","BBA");
+
+INSERT into marks VALUES
+(1,90),
+(2,80),
+(3,40),
+(4,50);
+
+INSERT into fees VALUES
+(1,50000,"paid"),
+(2,50000,"pending"),
+(3,50000,"pending"),
+(4,50000,"paid");
+
+SELECT * from students;
+
+
+SELECT * from marks;
+
+SELECT * from fees;
+
+SELECT student_name, marks
+FROM students
+JOIN marks
+ON students.student_id = marks.student_id
+ORDER BY marks DESC
+LIMIT 1;
+
+SELECT AVG(marks)as average_marks
+from marks;
+
+select * from fees 
+where status="pending";
+
+SELECT course,count(*)
+FROM students
+GROUP BY course;
+
